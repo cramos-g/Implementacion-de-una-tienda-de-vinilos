@@ -19,15 +19,13 @@
     </properties>
 
     <dependencies>
-        <!-- Servlets (Jakarta EE 10). "provided": lo aporta Tomcat 10.1 -->
+        <!-- Servlets y JSP: los aporta Tomcat 10.1 -->
         <dependency>
             <groupId>jakarta.servlet</groupId>
             <artifactId>jakarta.servlet-api</artifactId>
             <version>6.0.0</version>
             <scope>provided</scope>
         </dependency>
-
-        <!-- JSP API -->
         <dependency>
             <groupId>jakarta.servlet.jsp</groupId>
             <artifactId>jakarta.servlet.jsp-api</artifactId>
@@ -35,7 +33,7 @@
             <scope>provided</scope>
         </dependency>
 
-        <!-- Hibernate ORM (incluye JPA: @Entity, @Table, @Id, @OneToMany...) -->
+        <!-- Hibernate ORM (incluye JPA) -->
         <dependency>
             <groupId>org.hibernate.orm</groupId>
             <artifactId>hibernate-core</artifactId>
@@ -60,14 +58,7 @@
     <build>
         <finalName>casa-del-vinilo</finalName>
         <plugins>
-            <plugin>
-                <groupId>org.apache.maven.plugins</groupId>
-                <artifactId>maven-compiler-plugin</artifactId>
-                <version>3.13.0</version>
-                <configuration>
-                    <release>17</release>
-                </configuration>
-            </plugin>
+            <!-- Sin web.xml: los servlets se registran con @WebServlet -->
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-war-plugin</artifactId>
