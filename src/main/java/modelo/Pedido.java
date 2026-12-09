@@ -3,6 +3,8 @@ package modelo;
 import java.io.Serializable;
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.List;
 
 import org.hibernate.annotations.Check;
 
@@ -32,6 +34,9 @@ public class Pedido implements Serializable {
 	@JoinColumn(name = "id_usuario", nullable = false)
 	private Usuario usuario;
 	
+	@OneToMany(mappedBy="pedido", cascade = CascadeType.ALL, orphanRemoval = true)
+	private List<LineaPedido> lineas = new ArrayList<>();
+	
 	public Pedido() {}
 	
 	public Pedido(String numero, LocalDateTime fecha, BigDecimal total, Usuario usuario)
@@ -60,5 +65,15 @@ public class Pedido implements Serializable {
 
 	public Usuario getUsuario() {
 		return usuario;
+	}
+	
+	public List<LineaPedido> getLineas() {
+		return lineas;
+	}
+	
+	public void addLinea(LineaPedido linea)
+	{
+		lineas.add(linea);
+		linea.setPedido(this);
 	}
 }

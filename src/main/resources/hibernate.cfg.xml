@@ -4,10 +4,17 @@
 <hibernate-configuration>
     <session-factory>
         <property name="connection.driver_class">com.mysql.cj.jdbc.Driver</property>
-        <property name="connection.url">jdbc:mysql://localhost:3306/tienda_vinilos</property>
+        <property name="connection.url">jdbc:mysql://localhost:3306/tienda_vinilos?serverTimezone=Europe/Madrid</property>
         <property name="connection.username">root</property>
         <property name="connection.password"></property>
         <property name="dialect">org.hibernate.dialect.MySQLDialect</property>
+        <property name="hbm2ddl.auto">validate</property>
         <property name="show_sql">true</property>
+        
+        <mapping class="modelo.Categoria"/>
+        <mapping class="modelo.Usuario"/>
+        <mapping class="modelo.Pedido"/>
+        <mapping class="modelo.Vinilo"/>
+        <mapping class="modelo.LineaPedido"/>
     </session-factory>
 </hibernate-configuration>

@@ -62,4 +62,9 @@ public class LineaPedido implements Serializable {
 	public Vinilo getVinilo() {
 		return vinilo;
 	}
+	
+	public void setPedido(Pedido p)
+	{
+		this.pedido = p;
+	}
 }
