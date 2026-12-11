@@ -44,7 +44,12 @@ public class PedidoDAO {
 		try (Session sesion = HibernateUtil.getSessionFactory().openSession())
 		{
 			return (sesion.createQuery(
-					"FROM Pedido p WHERE p.usuario.id = :idUsuario", Pedido.class)
+					"SELECT DISTINCT p FROM Pedido p " +
+					"JOIN FETCH p.usuario " +
+					"LEFT JOIN FETCH p.lineas l " +
+					"LEFT JOIN FETCH l.vinilo " +
+					"WHERE p.usuario.id = :idUsuario " +
+					"ORDER BY p.fecha DESC", Pedido.class)
 					.setParameter("idUsuario", idUsuario)
 					.getResultList());
 		} catch (Exception e)

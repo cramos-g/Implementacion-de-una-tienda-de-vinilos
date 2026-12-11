@@ -20,7 +20,7 @@ import modelo.Usuario;
  *   /pedidos?id=X   -> resumen de un pedido (RF-28)  -> pedido.jsp
  *
  * Método: solo GET.
- * Acceso: solo con sesión iniciada (lo comprueba AutenticacionFilter, RF-08).
+ * Acceso: solo con sesión iniciada (lo comprueba FiltroAutenticacion, RF-08).
  */
 @WebServlet(name = "PedidosServlet", urlPatterns = {"/pedidos"})
 public class PedidosServlet extends HttpServlet {
@@ -29,11 +29,14 @@ public class PedidosServlet extends HttpServlet {
             throws ServletException, IOException {
     	
      response.setContentType("text/html;charset=UTF-8");
-
-     HttpSession session = request.getSession();
     	
     	// el usuario será guardado en la clase LoginServlet en la sesión cuyo nombre será "usuario"
     	Usuario usuario = (Usuario) request.getSession().getAttribute("usuario");
+    	
+    	if (usuario == null) {
+    	    response.sendRedirect(request.getContextPath() + "/login");
+    	    return;
+    	}
     	
     	/*
     	 * Recogemos el idParam porque tiene la siguiente intención:
@@ -80,7 +83,6 @@ public class PedidosServlet extends HttpServlet {
      * número válido o si el pedido no está en la lista (no existe o es de otro usuario)
      */
 	private Pedido buscarPedido(List<Pedido> pedidos, String idParam) {
-		// TODO Auto-generated method stub
 		int id; 
 		try {
 			// getParameter siempre devuelve String
