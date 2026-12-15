@@ -70,7 +70,8 @@ public class ViniloDAO {
 	public static List<Vinilo> listarTodos() 
 	{
 		try (Session sesion = HibernateUtil.getSessionFactory().openSession()){
-			return(sesion.createQuery("FROM Vinilo v JOIN FETCH v.categoria", Vinilo.class).getResultList());
+			return(sesion.createQuery("FROM Vinilo v JOIN FETCH v.categoria", Vinilo.class)
+					.getResultList());
 		} catch (Exception e)
 		{
 			throw new IllegalStateException("Error al listar los vinilos.", e);
@@ -80,7 +81,9 @@ public class ViniloDAO {
 	public static Vinilo buscarPorId(int id)
 	{
 		try (Session sesion = HibernateUtil.getSessionFactory().openSession()){
-			return (sesion.get(Vinilo.class, id));
+			return (sesion.createQuery("FROM Vinilo v JOIN FETCH v.categoria c WHERE v.id = :id", Vinilo.class)
+					.setParameter("id", id)
+					.uniqueResult());
 		} catch (Exception e)
 		{
 			throw new IllegalStateException("Error al buscar el vinilo con id:"+ id, e);

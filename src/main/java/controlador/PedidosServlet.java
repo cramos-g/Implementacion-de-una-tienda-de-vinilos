@@ -9,7 +9,6 @@ import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
-import jakarta.servlet.http.HttpSession;
 import modelo.Pedido;
 import modelo.Usuario;
 
@@ -24,8 +23,9 @@ import modelo.Usuario;
  */
 @WebServlet(name = "PedidosServlet", urlPatterns = {"/pedidos"})
 public class PedidosServlet extends HttpServlet {
-	
-    protected void processRequest(HttpServletRequest request, HttpServletResponse response)
+	private static final long serialVersionUID = 1L;
+
+	protected void processRequest(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
     	
      response.setContentType("text/html;charset=UTF-8");
@@ -59,7 +59,7 @@ public class PedidosServlet extends HttpServlet {
             request.getRequestDispatcher("/WEB-INF/views/pedidos.jsp").forward(request, response);
     	} else {
     		// realizamos el resumen de un pedido
-    		Pedido pedido = buscarPedido(pedidos,idParam);
+    		Pedido pedido = buscarPedido(pedidos, idParam);
     		if (pedido == null) {
     			// el id no es un nº, no existe, o es de OTRO usuario
                 response.sendError(HttpServletResponse.SC_NOT_FOUND);
@@ -68,9 +68,6 @@ public class PedidosServlet extends HttpServlet {
                 request.getRequestDispatcher("/WEB-INF/views/pedido.jsp").forward(request, response);
     		}
     	}
-    	
-    	
-    	
     }
 
     /**
