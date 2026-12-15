@@ -100,4 +100,19 @@ public class ViniloDAO {
 			throw new IllegalStateException("Error al buscar por categoria con id: "+idCategoria, e);
 		}
 	}
+	
+	public static List<Vinilo> buscarPorTexto(String texto)
+	{
+		try (Session sesion = HibernateUtil.getSessionFactory().openSession())
+		{
+			return (sesion.createQuery(
+					"FROM Vinilo v JOIN FETCH v.categoria c " +
+			        "WHERE LOWER(v.nombre) LIKE :texto OR LOWER(v.artista) LIKE :texto", Vinilo.class)
+					.setParameter("texto", "%" + texto.toLowerCase() + "%")
+					.getResultList());
+		} catch (Exception e)
+		{
+			throw new IllegalStateException("Error al buscar por categoria por texto: "+texto, e);
+		}
+	}
 }
