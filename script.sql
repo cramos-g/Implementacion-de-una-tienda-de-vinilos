@@ -51,9 +51,9 @@ CREATE TABLE lineas_pedido (
     CONSTRAINT fk_vinilo_lineas FOREIGN KEY (id_vinilo) REFERENCES vinilos(id)
 ) ENGINE = InnoDB;
 
--------------------------------------------------------
-----------------   DATOS DE PRUEBA   ------------------
--------------------------------------------------------
+-- -----------------------------------------------------
+-- --------------   DATOS DE PRUEBA   ------------------
+-- -----------------------------------------------------
 
 INSERT INTO categorias(nombre) VALUES
     ('Rock'), -- ID 1
