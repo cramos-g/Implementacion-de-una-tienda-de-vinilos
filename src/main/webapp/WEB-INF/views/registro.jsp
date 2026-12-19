@@ -7,6 +7,8 @@
 	
 	String nombre = request.getParameter("nombre") != null ? request.getParameter("nombre") : "";
 	String email = request.getParameter("email") != null ? request.getParameter("email") : ""; 
+	nombre = nombre.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace("\"", "&quot;");
+	email = email.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace("\"", "&quot;");
 %>
 
 <!DOCTYPE html>
@@ -52,7 +54,6 @@
 	<p> ¿Ya tienes cuenta? 
 		<a href="<%= request.getContextPath() %>/login">Inicia sesión</a>
 	</p>
-	</form>
 
 </body>
 

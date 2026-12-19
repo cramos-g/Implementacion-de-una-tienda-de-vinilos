@@ -10,9 +10,13 @@ public class ValidadorUsuario {
 		
 		if (nombre == null || nombre.isBlank()) 
 			errores.put("nombre", "El nombre no puede estar vacío");
+		else if (nombre.length() > 100)
+			errores.put("nombre", "El nombre no puede tener más de 100 caracteres");
 		
 		if (email == null || email.isBlank()) 
 			errores.put("email", "El email no puede estar vacío");
+		else if (email.length() > 100)
+			errores.put("email", "El email no puede tener más de 100 caracteres");
 		else if (!email.contains("@") || !email.contains("."))
 			errores.put("email", "El email no tiene un formato válido");
 		else if (UsuarioDAO.buscarPorEmail(email) != null) 

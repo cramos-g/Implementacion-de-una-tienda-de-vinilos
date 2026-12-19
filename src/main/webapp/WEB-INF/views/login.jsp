@@ -3,6 +3,8 @@
 <%
 String error = (String) request.getAttribute("error");
 String email = request.getParameter("email") != null ? request.getParameter("email") : "";
+//escapamos los caracteres especiales para evitar XSS
+email = email.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace("\"", "&quot;");
 %>
 <!DOCTYPE html>
 <html>
